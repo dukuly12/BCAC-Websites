@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barrow County Animal Control</title>
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+    body {background-color:#ffffff;color:#1a1a1a;scroll-behavior:smooth;overflow-x:hidden;}
+    header {position:fixed;top:0;width:100%;background-color:#0d47a1;color:white;display:flex;justify-content:space-between;align-items:center;padding:15px 50px;z-index:1000;}
+    header h1 {font-size:1.5rem;display:flex;align-items:center;}
+    header h1 img.logo {width:50px;height:auto;margin-right:10px;border-radius:5px;cursor:pointer;}
+    nav a {color:white;text-decoration:none;margin:0 15px;font-weight:bold;transition:color 0.3s;}
+    nav a:hover {color:#90caf9;}
+    section {padding:100px 60px;min-height:100vh;opacity:0;transform:translateY(50px);transition:all 1s ease;}
+    section.visible {opacity:1;transform:translateY(0);}
+
+    /* HERO SECTION */
+    .hero {
+      background:linear-gradient(rgba(13,71,161,0.6),rgba(13,71,161,0.6)),url('hero-photo.jpg') center/cover no-repeat;
+      color:white;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:120px 20px;
+    }
+
+    .hero img.decor {
+      width:70%;
+      max-width:700px;
+      height:auto;
+      border-radius:15px;
+      margin-top:40px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.4);
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero img.decor:hover {
+      transform:scale(1.05);
+      box-shadow:0 12px 24px rgba(0,0,0,0.5);
+    }
+
+    @media(max-width:768px){
+      .hero img.decor {width:90%;max-width:90%;}
+    }
+
+    /* REST OF SITE */
+    .about, .challenges, .opportunities, .gallery, .contact {
+      background-color:#f4f7fb;border-radius:10px;margin-bottom:60px;padding:60px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);position:relative;
+    }
+    .section-title {text-align:center;font-size:2rem;color:#0d47a1;margin-bottom:30px;}
+    .about img.inline-photo, .challenges img.inline-photo, .opportunities img.inline-photo {
+      width:150px;border-radius:10px;position:absolute;top:40px;right:40px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .card-container {display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+    .card {background-color:white;border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.1);transition:transform 0.3s;}
+    .card:hover {transform:translateY(-5px);}
+
+    /* GALLERY CAROUSEL WITH ARROWS */
+    .carousel {
+      position: relative;
+      max-width:700px;
+      margin:0 auto;
+      overflow:hidden;
+      border-radius:10px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+    .carousel img {
+      width:100%;
+      display:none;
+    }
+    .carousel img.active {
+      display:block;
+    }
+    .carousel button.prev,
+    .carousel button.next {
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background-color: rgba(13,71,161,0.7);
+      border:none;
+      color:white;
+      font-size:2rem;
+      padding:5px 12px;
+      border-radius:50%;
+      cursor:pointer;
+      z-index:10;
+      transition: background 0.3s;
+    }
+    .carousel button.prev:hover,
+    .carousel button.next:hover {
+      background-color: rgba(13,71,161,1);
+    }
+    .carousel button.prev { left:10px; }
+    .carousel button.next { right:10px; }
+
+    footer {background-color:#0d47a1;color:white;text-align:center;padding:20px;}
+    .news {background-color:#e8f0fe;border-radius:10px;padding:40px;margin-top:40px;}
+    .news-item {background:white;padding:15px;border-radius:10px;margin-bottom:15px;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    .news-item h4 {color:#0d47a1;margin-bottom:5px;}
+
+    .contact {
+      background:linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.2)),
+      url('198a9c2e-2628-483b-9e77-ca23a24e002c.png') center/cover no-repeat;
+      color:#1a1a1a;
+    }
+
+    @media(max-width:768px){
+      header{flex-direction:column;}
+      nav a{margin:10px 0;}
+      section{padding:80px 20px;}
+      .about img.inline-photo,.challenges img.inline-photo,.opportunities img.inline-photo{display:none;}
+      .card-container{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <a href="https://www.barrowga.org" target="_blank">
+        <img src="https://shelter-assets.shelterbeds.org/file/public-shelterbeds/shelter-logo/402260.jpg?t=bf91fda26b103d22bb966a63fad8662f" alt="BCAC Logo" class="logo">
+      </a>
+      Barrow County Animal Control
+    </h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#opportunities">Opportunities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Get Involved</a>
+    </nav>
+  </header>
+
+  <section class="hero visible">
+    <h2>Protecting Animals & Serving the Community</h2>
+    <p>Barrow County Animal Control is dedicated to promoting responsible pet ownership, rescuing animals in need, and ensuring a safe and humane community for all.</p>
+    <img class="decor" src="https://www.barrowga.org/ImageRepository/Document?documentID=66" alt="Happy rescued dog">
+  </section>
+
+  <section id="about" class="about">
+    <h3 class="section-title">About Us</h3>
+    <p>Imagine being a baby and being abandoned by your family and you are forced to fend for yourself. This is something nobody wants to face but is seen within animals every single day. Aside from this perspective, many animals are often viewed as aggressive, which can result from past trauma or illnesses such as rabies. Instead of fearing these animals, communities rely on Animal control organizations to handle them safely and humanely. The group decided to choose this organization because 
+
+The research for this project consists of trying to answer this question: How does Barrow County Animal Control experience and respond to its most significant challenges, and what strategies could improve its service to the community based on research and direct engagement? 
+
+Organization Overview 
+
+Barrow County Animal Control is a government organization that enforces the county’s animal control ordinance on a county-wide basis, including all municipalities (Ridgeway 2025). 
+
+These government organizations, including BCAC, respond to reports of stray or dangerous animals, investigate cases of neglect or cruelty, educate the public about responsible pet ownership, and provide shelter for strays, unwanted, and homeless animals.  Their purpose extends beyond enforcement. They work to create safer, more compassionate communities where both people and animals can live peacefully.  </p>
+  </section>
+
+  <section id="challenges" class="challenges">
+    <h3 class="section-title">Challenges We Face</h3>
+    <div class="card-container">
+      <div class="card"><h4>Overcrowded Shelters</h4><p>Space is limited as new animals arrive weekly. BCAC works hard to increase adoptions and improve facilities to give each pet the best care possible.</p></div>
+      <div class="card"><h4>Limited Funding</h4><p>With a small budget, BCAC relies on donations and volunteers to maintain supplies, medical care, and outreach efforts.</p></div>
+      <div class="card"><h4>Community Awareness</h4><p>Educating the public on adoption, spay/neuter programs, and responsible pet care remains a constant goal for lasting change.</p></div>
+      <div class="card"><h4>Staffing and Volunteer Shortages</h4><p>Like many shelters, BCAC faces staffing challenges that limit the number of animals they can take in and care for. More volunteers are needed for cleaning, walking dogs, and helping with adoptions.</p></div>
+      <div class="card"><h4>Medical and Behavioral Care</h4><p>Providing consistent medical and behavioral support for all rescued animals is costly but essential for their well-being and future adoption success.</p></div>
+      <div class="card"><h4>Emergency Response Limitations</h4><p>Responding to animal emergencies quickly is difficult with limited vehicles and personnel. Improving response capacity would save more lives.</p></div>
+      <div class="card"><h4>Facility Maintenance</h4><p>Keeping older shelter buildings clean and safe requires constant maintenance, which can strain limited resources.</p></div>
+    </div>
+  </section>
+
+  <section id="opportunities" class="opportunities">
+    <h3 class="section-title">Opportunities for Growth</h3>
+    <img class="inline-photo" src="data:image/jpeg;base64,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" alt="Adoption event">
+    <div class="card-container">
+      <div class="card"><h4>Community Engagement</h4><p>BCAC can strengthen its community presence through local partnerships, social media campaigns, and volunteer drives to raise awareness and inspire compassion.</p></div>
+      <div class="card"><h4>Adoption Events</h4><p>Hosting regular adoption events at parks, schools, and local businesses connects animals with families and helps reduce overcrowding in shelters.</p></div>
+      <div class="card"><h4>Education Programs</h4><p>School and public workshops can teach animal care, the importance of spay/neuter, and encourage youth involvement in animal welfare.</p></div>
+      <div class="card"><h4>Improved Facilities</h4><p>With additional funding, BCAC can expand shelter space, upgrade medical areas, and create more comfortable environments for both animals and staff.</p></div>
+      <div class="card"><h4>Online Outreach</h4><p>Building a stronger online presence, including a photo-based adoption page and digital donation platform, can attract more community support and foster engagement.</p></div>
+      <div class="card"><h4>Grant Applications</h4><p>Applying for local and national animal welfare grants can provide essential funding to improve infrastructure and training programs.</p></div>
+      <div class="card"><h4>Collaboration with Local Schools</h4><p>Partnering with schools to allow students to volunteer or complete projects focused on animal care helps raise awareness among youth and creates long-term support.</p></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery visible">
+    <h2 class="section-title">Gallery</h2>
+    <div class="carousel">
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+      <img src="IMG_2060.jpg" class="active" alt="Adopted dog">
+      <img src="IMG_2062.jpg" alt="Rescue team">
+      <img src="images (3) (1).jpg" alt="Community event">
+      <img src="images (2).jpg" alt="good good">
+      <img src="download (5) (1).jpg" alt="good good">
+      <img src="images (2).jpg" alt="good good">
+      <img src="images (4).jpg" alt="good good">
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h3 class="section-title">Get Involved</h3>
+    <p style="text-align:center;">Want to help Barrow County Animal Control? Volunteer, donate, or adopt a furry friend. Every small effort makes a big difference!</p>
+    <p style="text-align:center;margin-top:15px;">📍 616 Barrow Park Drive, Winder, GA<br/>📞 (770) 307-3012<br/>🌐 <a href="https://www.barrowga.org/animal-control" target="_blank">barrowga.org/animal-control</a></p>
+
+    <div id="news-container" class="news">
+      <h3 class="section-title">News & Updates</h3>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Barrow County Animal Control | Created by Blake Rothrock, Christopher Crews, Ethan Morales, Grayson Engel, Adam Dukuly, and Joseph</p>
+  </footer>
+
+  <script>
+    // Section fade-in observer
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){entry.target.classList.add('visible');}
+      });
+    }, {threshold:0.2});
+    sections.forEach(section => observer.observe(section));
+
+    // Carousel arrows
+    const carouselImages = document.querySelectorAll('.carousel img');
+    let currentIndex = 0;
+
+    function showImage(index) {
+      carouselImages.forEach((img, i) => {
+        img.classList.remove('active');
+        if(i === index) img.classList.add('active');
+      });
+    }
+
+    document.querySelector('.carousel .prev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + carouselImages.length) % carouselImages.length;
+      showImage(currentIndex);
+    });
+
+    document.querySelector('.carousel .next').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % carouselImages.length;
+      showImage(currentIndex);
+    });
+
+    showImage(currentIndex);
+
+    // Dynamic News
+    const newsItems = [
+      {
+        title: "Barrow County offices to close for Columbus Day",
+        link: "https://www.barrowga.org/CivicAlerts.aspx?AID=85",
+        text: "Barrow County’s administrative offices, courts, senior center and animal shelter will be closed Monday, October 13 for Columbus Day."
+      },
+      {
+        title: "Barrow County Animal Shelter seeks volunteers, fosters, adopters as shelter nears capacity",
+        link: "https://www.barrowga.org/CivicAlerts.aspx?AID=84",
+        text: "The Barrow County Animal Shelter is nearing capacity, and officials hope members of the public can help alleviate the pressure on Barrow’s four-legged citizens."
+      },
+      {
+        title: "Skinner officially pinned as Barrow Fire Chief",
+        link: "https://www.barrowga.org/CivicAlerts.aspx?AID=83",
+        text: "At a ceremony Tuesday evening in front of a standing-room-only crowd at the Barrow County Historic Courthouse, Barrow County officially welcomed its next Fire Chief."
+      }
+    ];
+
+    const newsContainer = document.getElementById('news-container');
+
+    newsItems.forEach(item => {
+      const newsDiv = document.createElement('div');
+      newsDiv.classList.add('news-item');
+
+      const newsTitle = document.createElement('h4');
+      const newsLink = document.createElement('a');
+      newsLink.href = item.link;
+      newsLink.target = "_blank";
+      newsLink.textContent = item.title;
+      newsLink.style.color = "#0d47a1";
+      newsLink.style.textDecoration = "none";
+      newsLink.onmouseover = () => newsLink.style.textDecoration = "underline";
+      newsLink.onmouseout = () => newsLink.style.textDecoration = "none";
+
+      newsTitle.appendChild(newsLink);
+
+      const newsText = document.createElement('p');
+      newsText.textContent = item.text;
+
+      newsDiv.appendChild(newsTitle);
+      newsDiv.appendChild(newsText);
+      newsContainer.appendChild(newsDiv);
+    });
+  </script>
+</body>
+</html>
